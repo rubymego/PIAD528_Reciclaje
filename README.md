@@ -15,6 +15,11 @@ Autora: Saira Ruby Mego Burgos
 | Escala | valores divididos entre 255 (una sola vez) |
 | Forma del tensor | `[1, 96, 96, 3]` |
 | Etiquetas, en orden | `0 = papel`, `1 = plastico`, `2 = metal` |
+| Modelo elegido | MobileNetV2 (ImageNet, congelado) + GlobalAveragePooling2D + Dropout + Dense(3, softmax) |
+
+El modelo MobileNetV2 trae dentro una capa `Rescaling(2, -1)` que pasa la entrada de 0..1 a
+-1..1 (lo que pide MobileNetV2). Por eso, fuera del modelo (Python, web y TFLite) el
+preprocesamiento es siempre el mismo: RGB, 96x96 y /255.
 
 ## Versiones usadas
 
@@ -79,9 +84,13 @@ Genera `resultados/inventario.csv`, `resultados/conteo_por_clase.csv`,
 .\.venv\Scripts\python.exe regresion_lineal.py
 ```
 
-- `entrenar_modelos.py` entrena un modelo `Sequential` y otro con la API funcional
-  (`Input` + `Model`) con la misma división (80 % ajuste / 20 % validación, semilla 42),
-  los evalúa con `datos/prueba` y guarda el mejor en `modelos/modelo.h5`.
+- `entrenar_modelos.py` entrena tres modelos con la misma división (80 % ajuste / 20 %
+  validación, semilla 42): un `Sequential`, uno con la API funcional (`Input` + `Model`) y uno
+  funcional con transferencia de aprendizaje (MobileNetV2 preentrenado en ImageNet, congelado,
+  con aumento de datos solo en entrenamiento). Los evalúa con `datos/prueba` y guarda el mejor
+  en `modelos/modelo.h5` (mayor exactitud en prueba; si empatan, mayor exactitud en validación).
+  La primera vez descarga los pesos de MobileNetV2 (unos 9 MB) en `~/.keras/models`.
+  El resultado se repite en cada ejecución (semillas fijas y operaciones deterministas).
   Resultados: `comparacion_modelos.csv/.png`, `matriz_confusion_*.png/.csv`,
   `curvas_*.png`, `predicciones_prueba.csv` y `resumen_evaluacion.txt`.
 - `regresion_lineal.py` usa `datos/hojas_peso.csv` (columnas `cantidad_hojas`, `peso_g`).
@@ -101,7 +110,8 @@ Set-Content .venv_tfjs\Lib\site-packages\tensorflow_decision_forests\__init__.py
 dir web\modelo
 ```
 
-`web/modelo` debe tener `model.json` y `group1-shard1of1.bin`.
+`web/modelo` debe tener `model.json` y los pesos en `group1-shard1of3.bin`,
+`group1-shard2of3.bin` y `group1-shard3of3.bin`.
 
 Notas de compatibilidad:
 - `tensorflowjs` 4.22 depende de `tensorflow-decision-forests`, que no existe para Windows,

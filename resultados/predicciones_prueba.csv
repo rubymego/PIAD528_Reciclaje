@@ -1,0 +1,16 @@
+archivo,clase_real,prediccion,puntuacion,correcto
+datos/prueba/papel/images (1).jpg,papel,metal,0.8895,False
+datos/prueba/papel/images (14).jpg,papel,plastico,0.9124,False
+datos/prueba/papel/images (2).jpg,papel,papel,0.7923,True
+datos/prueba/papel/images (3).jpg,papel,papel,0.9898,True
+datos/prueba/papel/images.jpg,papel,plastico,0.5518,False
+datos/prueba/plastico/images (1).jpg,plastico,plastico,0.9935,True
+datos/prueba/plastico/images (2).jpg,plastico,plastico,0.9689,True
+datos/prueba/plastico/images (3).jpg,plastico,metal,0.8049,False
+datos/prueba/plastico/images (4).jpg,plastico,plastico,0.9623,True
+datos/prueba/plastico/images.jpg,plastico,plastico,0.9588,True
+datos/prueba/metal/images (1).jpg,metal,metal,0.631,True
+datos/prueba/metal/images (2).jpg,metal,metal,0.9957,True
+datos/prueba/metal/images (3).jpg,metal,metal,0.9634,True
+datos/prueba/metal/images (5).jpg,metal,metal,0.5764,True
+datos/prueba/metal/images.jpg,metal,metal,0.9895,True

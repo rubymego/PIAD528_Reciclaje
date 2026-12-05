@@ -1,0 +1,61 @@
+ruta,clase,grupo,ancho,alto
+datos/entrenamiento/papel/descarga.jpg,papel,entrenamiento,144,287
+datos/entrenamiento/papel/images (13).jpg,papel,entrenamiento,447,447
+datos/entrenamiento/papel/images (14).jpg,papel,entrenamiento,597,335
+datos/entrenamiento/papel/images (15).jpg,papel,entrenamiento,447,447
+datos/entrenamiento/papel/images (16).jpg,papel,entrenamiento,554,554
+datos/entrenamiento/papel/images (17).jpg,papel,entrenamiento,554,554
+datos/entrenamiento/papel/images (18).jpg,papel,entrenamiento,447,447
+datos/entrenamiento/papel/images (19).jpg,papel,entrenamiento,447,447
+datos/entrenamiento/papel/images (20).jpg,papel,entrenamiento,554,554
+datos/entrenamiento/papel/images (21).jpg,papel,entrenamiento,678,452
+datos/entrenamiento/papel/images (22).jpg,papel,entrenamiento,540,370
+datos/entrenamiento/papel/images (23).jpg,papel,entrenamiento,493,623
+datos/entrenamiento/papel/images (24).jpg,papel,entrenamiento,554,554
+datos/entrenamiento/papel/images (25).jpg,papel,entrenamiento,678,452
+datos/entrenamiento/papel/images (26).jpg,papel,entrenamiento,618,495
+datos/entrenamiento/plastico/images (1).jpg,plastico,entrenamiento,447,447
+datos/entrenamiento/plastico/images (10).jpg,plastico,entrenamiento,581,527
+datos/entrenamiento/plastico/images (11).jpg,plastico,entrenamiento,447,447
+datos/entrenamiento/plastico/images (12).jpg,plastico,entrenamiento,554,554
+datos/entrenamiento/plastico/images (13).jpg,plastico,entrenamiento,447,447
+datos/entrenamiento/plastico/images (14).jpg,plastico,entrenamiento,447,447
+datos/entrenamiento/plastico/images (2).jpg,plastico,entrenamiento,447,447
+datos/entrenamiento/plastico/images (3).jpg,plastico,entrenamiento,554,554
+datos/entrenamiento/plastico/images (4).jpg,plastico,entrenamiento,515,388
+datos/entrenamiento/plastico/images (5).jpg,plastico,entrenamiento,550,550
+datos/entrenamiento/plastico/images (6).jpg,plastico,entrenamiento,515,388
+datos/entrenamiento/plastico/images (7).jpg,plastico,entrenamiento,550,516
+datos/entrenamiento/plastico/images (8).jpg,plastico,entrenamiento,225,225
+datos/entrenamiento/plastico/images (9).jpg,plastico,entrenamiento,394,507
+datos/entrenamiento/plastico/images.jpg,plastico,entrenamiento,554,554
+datos/entrenamiento/metal/images (1).jpg,metal,entrenamiento,447,447
+datos/entrenamiento/metal/images (10).jpg,metal,entrenamiento,449,445
+datos/entrenamiento/metal/images (11).jpg,metal,entrenamiento,225,225
+datos/entrenamiento/metal/images (12).jpg,metal,entrenamiento,554,554
+datos/entrenamiento/metal/images (13).jpg,metal,entrenamiento,447,447
+datos/entrenamiento/metal/images (15).jpg,metal,entrenamiento,447,447
+datos/entrenamiento/metal/images (2).jpg,metal,entrenamiento,392,510
+datos/entrenamiento/metal/images (3).jpg,metal,entrenamiento,554,554
+datos/entrenamiento/metal/images (4).jpg,metal,entrenamiento,225,225
+datos/entrenamiento/metal/images (5).jpg,metal,entrenamiento,515,388
+datos/entrenamiento/metal/images (6).jpg,metal,entrenamiento,554,554
+datos/entrenamiento/metal/images (7).jpg,metal,entrenamiento,447,447
+datos/entrenamiento/metal/images (8).jpg,metal,entrenamiento,622,493
+datos/entrenamiento/metal/images (9).jpg,metal,entrenamiento,545,366
+datos/entrenamiento/metal/images.jpg,metal,entrenamiento,365,547
+datos/prueba/papel/images (1).jpg,papel,prueba,678,452
+datos/prueba/papel/images (14).jpg,papel,prueba,400,400
+datos/prueba/papel/images (2).jpg,papel,prueba,641,477
+datos/prueba/papel/images (3).jpg,papel,prueba,678,452
+datos/prueba/papel/images.jpg,papel,prueba,494,619
+datos/prueba/plastico/images (1).jpg,plastico,prueba,475,421
+datos/prueba/plastico/images (2).jpg,plastico,prueba,554,554
+datos/prueba/plastico/images (3).jpg,plastico,prueba,302,450
+datos/prueba/plastico/images (4).jpg,plastico,prueba,452,678
+datos/prueba/plastico/images.jpg,plastico,prueba,450,300
+datos/prueba/metal/images (1).jpg,metal,prueba,554,554
+datos/prueba/metal/images (2).jpg,metal,prueba,554,554
+datos/prueba/metal/images (3).jpg,metal,prueba,638,480
+datos/prueba/metal/images (5).jpg,metal,prueba,447,447
+datos/prueba/metal/images.jpg,metal,prueba,554,554

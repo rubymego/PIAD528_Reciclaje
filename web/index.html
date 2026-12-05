@@ -3,32 +3,394 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clasificador de reciclaje - PIAD-528</title>
+  <title>EcoClasificador · Clasificador de reciclaje</title>
+  <meta name="description" content="Clasifica papel, plástico y metal con una foto usando una red neuronal en el navegador.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos.css">
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 </head>
-<body>
-  <main class="tarjeta">
-    <h1>Clasificador de reciclaje</h1>
-    <p class="subtitulo">Papel, plástico o metal · TensorFlow.js en el navegador</p>
+<body class="cargando">
 
-    <p id="estado" class="estado">Cargando modelo...</p>
-
-    <label class="boton" for="selector">Elegir foto</label>
-    <input type="file" id="selector" accept="image/*" disabled>
-
-    <div class="vista">
-      <img id="vistaPrevia" alt="Vista previa de la foto elegida" hidden>
-      <span id="sinFoto">Aún no hay foto</span>
+  <!-- 1. Barra de navegación -->
+  <nav class="nav" id="nav">
+    <div class="nav-contenido">
+      <a class="marca" href="#inicio">
+        <span class="marca-logo" aria-hidden="true">♻️</span>
+        <span class="marca-nombre">EcoClasificador</span>
+      </a>
+      <ul class="menu">
+        <li><a href="#inicio" class="activo">Inicio</a></li>
+        <li><a href="#clasificador">Clasificador</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#clases">Clases</a></li>
+        <li><a href="#resultados">Resultados</a></li>
+      </ul>
     </div>
+  </nav>
 
-    <section id="resultado" class="resultado" aria-live="polite">
-      <p id="prediccion" class="prediccion">Resultado: -</p>
-      <ul id="probabilidades"></ul>
+  <!-- 2. Hero -->
+  <header class="hero seccion" id="inicio">
+    <div class="hero-fondo" aria-hidden="true">
+      <span class="burbuja b1"></span><span class="burbuja b2"></span><span class="burbuja b3"></span>
+    </div>
+    <div class="contenedor hero-contenido">
+      <div class="hero-texto">
+        <span class="pastilla">🌱 Inteligencia artificial para reciclar mejor</span>
+        <h1>Clasifica tu residuo <span class="degradado">con una foto</span></h1>
+        <p class="hero-frase">Sube una imagen y una red neuronal te dirá al instante si es papel, plástico o metal, sin salir del navegador.</p>
+        <div class="hero-acciones">
+          <a href="#clasificador" class="boton boton-grande">Probar ahora →</a>
+          <a href="#como-funciona" class="boton boton-secundario">Cómo funciona</a>
+        </div>
+        <dl class="hero-cifras">
+          <div><dt>3</dt><dd>clases</dd></div>
+          <div><dt>96×96</dt><dd>píxeles RGB</dd></div>
+          <div><dt>73,3 %</dt><dd>exactitud en prueba</dd></div>
+        </dl>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-tarjeta t-papel"><span>📄</span>Papel</div>
+        <div class="hero-tarjeta t-plastico"><span>🧴</span>Plástico</div>
+        <div class="hero-tarjeta t-metal"><span>🥫</span>Metal</div>
+        <div class="hero-circulo">♻️</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. Clasificador -->
+    <section class="seccion" id="clasificador">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <span class="etiqueta">Clasificador</span>
+          <h2>Prueba el modelo</h2>
+          <div class="estado-caja">
+            <span class="spinner" aria-hidden="true"></span>
+            <p id="estado" class="estado">Cargando modelo...</p>
+          </div>
+        </div>
+
+        <div class="clasificador">
+          <!-- Columna izquierda: foto -->
+          <div class="panel zona" id="zona">
+            <div class="vista">
+              <img id="vistaPrevia" alt="Vista previa de la foto elegida" hidden>
+              <div id="sinFoto" class="sin-foto">
+                <span class="sin-foto-icono" aria-hidden="true">📤</span>
+                <span class="sin-foto-titulo">Arrastra y suelta tu foto aquí</span>
+                <span class="sin-foto-sub">JPG o PNG · o usa el botón</span>
+              </div>
+            </div>
+            <label class="boton boton-ancho" for="selector">
+              <span aria-hidden="true">📷</span> Elegir foto
+            </label>
+            <input type="file" id="selector" accept="image/*" disabled>
+          </div>
+
+          <!-- Columna derecha: resultado -->
+          <section id="resultado" class="panel resultado" aria-live="polite">
+            <h3 class="panel-titulo">Resultado</h3>
+
+            <div class="resultado-vacio" id="resultadoVacio">
+              <span aria-hidden="true">🔍</span>
+              <p>Elige una foto para ver qué tipo de residuo es.</p>
+            </div>
+
+            <div class="ganador" id="ganador" hidden>
+              <span class="ganador-icono" id="ganadorIcono" aria-hidden="true"></span>
+              <div class="ganador-texto">
+                <span class="ganador-etiqueta">Clase predicha</span>
+                <span class="ganador-clase" id="ganadorClase"></span>
+              </div>
+            </div>
+            <div class="puntuacion" id="puntuacion" hidden>
+              <div class="puntuacion-cabecera">
+                <span>Puntuación</span>
+                <strong id="ganadorPorcentaje"></strong>
+              </div>
+              <div class="barra-principal"><span id="barraPrincipalRelleno"></span></div>
+            </div>
+
+            <p id="prediccion" class="prediccion">Resultado: -</p>
+            <p class="otras-titulo" id="otrasTitulo" hidden>Otras clases</p>
+            <ul id="probabilidades"></ul>
+          </section>
+        </div>
+      </div>
     </section>
 
-    <p class="nota">Entrada: 96x96, RGB, /255 · Etiquetas: papel, plastico, metal</p>
+    <!-- 4. Cómo funciona -->
+    <section class="seccion seccion-alterna" id="como-funciona">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <span class="etiqueta">Cómo funciona</span>
+          <h2>Tres pasos y listo</h2>
+        </div>
+        <div class="rejilla">
+          <article class="tarjeta paso">
+            <span class="paso-numero">1</span>
+            <span class="tarjeta-icono" aria-hidden="true">📷</span>
+            <h3>Sube una foto</h3>
+            <p>Elige una imagen del residuo o arrástrala a la zona del clasificador.</p>
+          </article>
+          <article class="tarjeta paso">
+            <span class="paso-numero">2</span>
+            <span class="tarjeta-icono" aria-hidden="true">🧠</span>
+            <h3>El modelo la analiza</h3>
+            <p>La foto se ajusta a 96x96 píxeles en RGB y una red neuronal convolucional la procesa en tu navegador.</p>
+          </article>
+          <article class="tarjeta paso">
+            <span class="paso-numero">3</span>
+            <span class="tarjeta-icono" aria-hidden="true">✅</span>
+            <h3>Obtienes la clase</h3>
+            <p>Ves la clase más probable con su puntuación y las probabilidades de las otras dos clases.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Clases -->
+    <section class="seccion" id="clases">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <span class="etiqueta">Clases</span>
+          <h2>Clases que reconoce</h2>
+        </div>
+        <div class="rejilla">
+          <article class="tarjeta clase c-papel">
+            <span class="clase-icono" aria-hidden="true">📄</span>
+            <h3>Papel</h3>
+            <p>Residuos de celulosa que van al contenedor azul.</p>
+            <ul class="ejemplos">
+              <li>Hojas</li><li>Cartón</li><li>Cuadernos</li>
+            </ul>
+          </article>
+          <article class="tarjeta clase c-plastico">
+            <span class="clase-icono" aria-hidden="true">🧴</span>
+            <h3>Plástico</h3>
+            <p>Envases y objetos de plástico ligeros.</p>
+            <ul class="ejemplos">
+              <li>Botellas</li><li>Tapas</li><li>Envases</li>
+            </ul>
+          </article>
+          <article class="tarjeta clase c-metal">
+            <span class="clase-icono" aria-hidden="true">🥫</span>
+            <h3>Metal</h3>
+            <p>Objetos metálicos reciclables.</p>
+            <ul class="ejemplos">
+              <li>Latas</li><li>Cubiertos</li><li>Llaves</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Resultados del modelo -->
+    <section class="seccion seccion-alterna" id="resultados">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <span class="etiqueta">Resultados</span>
+          <h2>Resultados del modelo</h2>
+          <p class="titulo-sub">Evaluado con 15 fotos de prueba que el modelo no vio al entrenar.</p>
+        </div>
+
+        <div class="resultados-rejilla">
+          <!-- Exactitud frente a la meta -->
+          <article class="tarjeta metrica">
+            <h3>Exactitud en prueba</h3>
+            <div class="anillo" style="--valor: 73.3" role="img" aria-label="Exactitud 73,3 por ciento">
+              <div class="anillo-centro">
+                <strong>73,3 %</strong>
+                <span>11 de 15 fotos</span>
+              </div>
+            </div>
+            <div class="meta-barra" aria-hidden="true">
+              <span class="meta-relleno" style="--ancho: 73.3%"></span>
+              <span class="meta-marca" style="--pos: 85%"><em>Meta 85 %</em></span>
+            </div>
+            <p class="metrica-nota">La meta de 85 % aún no se alcanza: faltan 11,7 puntos (unas 2 fotos de prueba más).</p>
+          </article>
+
+          <!-- Comparación de modelos -->
+          <article class="tarjeta">
+            <h3>Comparación de modelos</h3>
+            <ul class="comparacion">
+              <li>
+                <div class="comp-cabecera"><span>Sequential</span><strong>66,7 %</strong></div>
+                <div class="comp-barra"><span style="--ancho: 66.7%"></span></div>
+              </li>
+              <li>
+                <div class="comp-cabecera"><span>Funcional</span><strong>73,3 %</strong></div>
+                <div class="comp-barra"><span style="--ancho: 73.3%"></span></div>
+              </li>
+              <li class="elegido">
+                <div class="comp-cabecera"><span>MobileNetV2 <em>elegido</em></span><strong>73,3 %</strong></div>
+                <div class="comp-barra"><span style="--ancho: 73.3%"></span></div>
+              </li>
+            </ul>
+            <p class="metrica-nota">Exactitud en las fotos de prueba. MobileNetV2 se eligió por su exactitud en validación (100 % frente a 33 %).</p>
+          </article>
+
+          <!-- Datos técnicos -->
+          <article class="tarjeta">
+            <h3>Datos técnicos</h3>
+            <dl class="tecnicos">
+              <div><dt>Modelo</dt><dd>CNN · MobileNetV2 (ImageNet) con transferencia de aprendizaje</dd></div>
+              <div><dt>Ejecución</dt><dd>TensorFlow.js 4.22 en el navegador</dd></div>
+              <div><dt>Entrada</dt><dd>96×96 px, RGB, valores /255</dd></div>
+              <div><dt>Etiquetas</dt><dd>papel, plastico, metal</dd></div>
+              <div><dt>Datos</dt><dd>45 fotos de entrenamiento y 15 de prueba</dd></div>
+              <div><dt>También en</dt><dd>TensorFlow Lite (Python con OpenCV)</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- 7. Pie de página -->
+  <footer class="pie">
+    <div class="contenedor pie-rejilla">
+      <div class="pie-col">
+        <div class="marca">
+          <span class="marca-logo" aria-hidden="true">♻️</span>
+          <span class="marca-nombre">EcoClasificador</span>
+        </div>
+        <p class="pie-texto">Clasificador de residuos reciclables con una red neuronal convolucional que funciona en el navegador.</p>
+      </div>
+      <div class="pie-col">
+        <h4>Secciones</h4>
+        <ul class="pie-enlaces">
+          <li><a href="#clasificador">Clasificador</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#clases">Clases</a></li>
+          <li><a href="#resultados">Resultados</a></li>
+        </ul>
+      </div>
+      <div class="pie-col">
+        <h4>Modelo</h4>
+        <ul class="pie-datos">
+          <li>Modelo CNN con TensorFlow.js</li>
+          <li>Entrada 96x96 RGB (/255)</li>
+          <li>Etiquetas: papel, plastico, metal</li>
+        </ul>
+      </div>
+    </div>
+    <div class="contenedor pie-final">
+      <p class="pie-autora">Saira Ruby Mego Burgos</p>
+      <p>Taller de Machine Learning · PIAD-528 · SENATI</p>
+    </div>
+  </footer>
+
   <script src="app.js"></script>
+  <script>
+    // Solo presentación: la predicción y el preprocesamiento están en app.js (sin cambios).
+    (() => {
+      const ESTILO = {
+        papel:    { icono: "📄", nombre: "Papel" },
+        plastico: { icono: "🧴", nombre: "Plástico" },
+        metal:    { icono: "🥫", nombre: "Metal" }
+      };
+      const ORDEN = ["papel", "plastico", "metal"];
+      const $ = (id) => document.getElementById(id);
+      const estado = $("estado"), selector = $("selector"), zona = $("zona");
+      const resultado = $("resultado"), prediccion = $("prediccion"), lista = $("probabilidades");
+
+      // Estado de carga del modelo
+      function revisarEstado() {
+        const error = estado.classList.contains("error");
+        document.body.classList.toggle("cargando", !error && selector.disabled);
+        document.body.classList.toggle("con-error", error);
+      }
+      new MutationObserver(revisarEstado).observe(estado, { childList: true, attributes: true });
+      new MutationObserver(revisarEstado).observe(selector, { attributes: true, attributeFilter: ["disabled"] });
+
+      // Arrastrar y soltar -> mismo selector que usa app.js
+      ["dragenter", "dragover"].forEach((ev) => zona.addEventListener(ev, (e) => {
+        e.preventDefault();
+        if (!selector.disabled) zona.classList.add("arrastrando");
+      }));
+      ["dragleave", "dragend"].forEach((ev) => zona.addEventListener(ev, () => zona.classList.remove("arrastrando")));
+      zona.addEventListener("drop", (e) => {
+        e.preventDefault();
+        zona.classList.remove("arrastrando");
+        const archivo = e.dataTransfer.files[0];
+        if (selector.disabled || !archivo || !archivo.type.startsWith("image/")) return;
+        const dt = new DataTransfer();
+        dt.items.add(archivo);
+        selector.files = dt.files;
+        selector.dispatchEvent(new Event("change"));
+      });
+      window.addEventListener("dragover", (e) => e.preventDefault());
+      window.addEventListener("drop", (e) => e.preventDefault());
+
+      // Resultado: lee "Resultado: papel (95.0 %)" que escribe app.js
+      function actualizar() {
+        const texto = prediccion.textContent;
+        const m = texto.match(/Resultado: (\w+) \(([\d.]+) %\)/);
+        const clase = m && ESTILO[m[1]] ? m[1] : null;
+        resultado.dataset.clase = clase || "";
+        $("ganador").hidden = $("puntuacion").hidden = $("otrasTitulo").hidden = !clase;
+        $("resultadoVacio").hidden = Boolean(clase) || texto !== "Resultado: -";
+        prediccion.classList.toggle("oculto", Boolean(clase) || texto === "Resultado: -");
+        if (!clase) return;
+        $("ganadorIcono").textContent = ESTILO[clase].icono;
+        $("ganadorClase").textContent = ESTILO[clase].nombre;
+        $("ganadorPorcentaje").textContent = `${m[2]} %`;
+        $("barraPrincipalRelleno").style.width = `${m[2]}%`;
+        [...lista.children].forEach((li, i) => li.classList.toggle("ganadora", ORDEN[i] === clase));
+        resultado.classList.remove("mostrar");
+        void resultado.offsetWidth; // reinicia la animación
+        resultado.classList.add("mostrar");
+      }
+      new MutationObserver(actualizar).observe(prediccion, { childList: true, characterData: true, subtree: true });
+      new MutationObserver(actualizar).observe(lista, { childList: true });
+
+      // Menú: resalta la sección visible
+      const menu = document.querySelector(".menu");
+      const enlaces = [...menu.querySelectorAll("a")];
+      const secciones = enlaces.map((a) => document.querySelector(a.getAttribute("href")));
+      let activoAnterior = null;
+      function revisarDesborde() { // en celular el menú se desliza; el degradado indica que hay más
+        const sobra = menu.scrollWidth - menu.clientWidth;
+        menu.classList.toggle("desborda-izq", sobra > 2 && menu.scrollLeft > 2);
+        menu.classList.toggle("desborda-der", sobra > 2 && menu.scrollLeft < sobra - 2);
+      }
+      function marcarActivo() {
+        const linea = window.innerHeight * 0.35;
+        let actual = secciones[0];
+        secciones.forEach((s) => { if (s.getBoundingClientRect().top <= linea) actual = s; });
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) actual = secciones[secciones.length - 1];
+        enlaces.forEach((a) => a.classList.toggle("activo", a.getAttribute("href") === "#" + actual.id));
+        $("nav").classList.toggle("con-sombra", window.scrollY > 10);
+        if (actual !== activoAnterior) { // lleva el enlace activo a la vista dentro del menú
+          activoAnterior = actual;
+          const a = menu.querySelector("a.activo");
+          if (a && menu.scrollWidth > menu.clientWidth) {
+            menu.scrollLeft = a.offsetLeft - (menu.clientWidth - a.offsetWidth) / 2;
+          }
+        }
+      }
+      window.addEventListener("scroll", marcarActivo, { passive: true });
+      window.addEventListener("resize", () => { marcarActivo(); revisarDesborde(); });
+      menu.addEventListener("scroll", revisarDesborde, { passive: true });
+      revisarDesborde();
+
+      // Aparición suave de tarjetas al hacer scroll
+      const observador = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("visible"); observador.unobserve(e.target); }
+      }), { threshold: 0.15 });
+      document.querySelectorAll(".tarjeta, .panel, .titulo-seccion").forEach((el) => {
+        el.classList.add("revelar");
+        observador.observe(el);
+      });
+
+      revisarEstado();
+      actualizar();
+      marcarActivo();
+    })();
+  </script>
 </body>
 </html>

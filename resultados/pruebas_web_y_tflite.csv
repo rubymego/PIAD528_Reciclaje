@@ -1,0 +1,17 @@
+archivo,clase_real,prediccion_web,puntuacion_web,prediccion_tflite,puntuacion_tflite,tiempo_invoke_ms
+datos/prueba/metal/images (1).jpg,metal,metal,0.698,metal,0.6310,3.34
+datos/prueba/metal/images (2).jpg,metal,metal,0.996,metal,0.9957,1.81
+datos/prueba/metal/images (3).jpg,metal,metal,0.942,metal,0.9634,2.17
+datos/prueba/metal/images (5).jpg,metal,metal,0.622,metal,0.5764,1.84
+datos/prueba/metal/images.jpg,metal,metal,0.987,metal,0.9895,1.99
+datos/prueba/papel/images (1).jpg,papel,metal,0.902,metal,0.8895,2.51
+datos/prueba/papel/images (14).jpg,papel,plastico,0.859,plastico,0.9124,3.41
+datos/prueba/papel/images (2).jpg,papel,papel,0.818,papel,0.7923,2.09
+datos/prueba/papel/images (3).jpg,papel,papel,0.989,papel,0.9898,2.20
+datos/prueba/papel/images.jpg,papel,plastico,0.509,plastico,0.5518,1.82
+datos/prueba/plastico/images (1).jpg,plastico,plastico,0.989,plastico,0.9935,1.87
+datos/prueba/plastico/images (2).jpg,plastico,plastico,0.963,plastico,0.9689,2.41
+datos/prueba/plastico/images (3).jpg,plastico,metal,0.786,metal,0.8048,2.23
+datos/prueba/plastico/images (4).jpg,plastico,plastico,0.910,plastico,0.9623,2.08
+datos/prueba/plastico/images.jpg,plastico,plastico,0.981,plastico,0.9588,1.67
+datos/prueba/metal/no_existe.jpg,-,-,-,"Error: no se pudo leer la imagen (codigo de salida 1)",-,-

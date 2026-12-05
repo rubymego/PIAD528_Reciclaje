@@ -1,0 +1,9 @@
+TensorFlow 2.22.0 | tf-keras 2.22.0 (Keras 2) | procesador: CPU
+Fotos: entrenamiento=45 (ajuste=36, validación=9), prueba=15
+Entrada: 96x96 RGB /255 | etiquetas: papel, plastico, metal
+Modelo elegido: mobilenetv2
+Exactitud en prueba: 73.33% (meta 85 %: no cumplida)
+Error más frecuente: papel confundido con plastico (2 de 5).
+Mejora concreta: Tomar más fotos propias de papel, plastico con distintos fondos, ángulos y luz (ya se usa aumento de datos), y con más datos hacer ajuste fino: descongelar las últimas capas de MobileNetV2 con una tasa de aprendizaje baja.
+Modelo guardado en modelos/modelo.h5
+Tiempo total: 48.2 s

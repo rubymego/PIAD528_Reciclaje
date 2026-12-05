@@ -1,0 +1,14 @@
+# Peso calculado con ficha técnica (80 g/m²): papel bond A4 (0,21 m x 0,297 m) = 4,99 g por hoja
+cantidad_hojas,peso_g
+1,4.99
+2,9.98
+3,14.97
+5,24.95
+8,39.92
+10,49.90
+15,74.85
+20,99.80
+30,149.70
+50,249.50
+80,399.20
+100,499.00

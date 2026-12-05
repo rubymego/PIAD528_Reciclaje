@@ -1,8 +1,9 @@
 """HT-02: regresión lineal peso_g ~ cantidad_hojas.
 
-Usa datos/hojas_peso.csv (tus mediciones). Si no existe, usa
-datos/hojas_peso_EJEMPLO.csv y lo avisa: esos valores son de ejemplo y hay que
-reemplazarlos.
+Usa datos/hojas_peso.csv. Las líneas que empiezan con # son comentarios; la
+primera se usa como nota de origen de los datos (por ejemplo, "Peso calculado con
+ficha técnica (80 g/m²)") y aparece en el título de la gráfica.
+Si no existe, usa datos/hojas_peso_EJEMPLO.csv y lo avisa.
 
 Ejecutar desde la carpeta del proyecto:
     .\\.venv\\Scripts\\python.exe regresion_lineal.py
@@ -31,8 +32,16 @@ else:
     print("AVISO: no existe datos/hojas_peso.csv; se usan DATOS DE EJEMPLO "
           f"({EJEMPLO.as_posix()}). Reemplázalos por tus mediciones.")
 
-datos = pd.read_csv(archivo)
+# Nota de origen: primera línea de comentario del CSV (texto antes de ":")
+nota = ""
+primera = archivo.read_text(encoding="utf-8").splitlines()[0]
+if primera.startswith("#"):
+    nota = primera.lstrip("# ").split(":")[0].strip()
+
+datos = pd.read_csv(archivo, comment="#")
 print(f"Archivo: {archivo.as_posix()} | filas: {len(datos)}")
+if nota:
+    print(f"Origen de los datos: {nota}")
 print(datos.head().to_string(index=False))
 
 x = datos[["cantidad_hojas"]]
@@ -48,11 +57,13 @@ r2 = r2_score(y_pru, y_pred)
 
 resumen = (
     f"Archivo: {archivo.as_posix()}{'  (DATOS DE EJEMPLO, reemplazar)' if es_ejemplo else ''}\n"
-    f"Filas: {len(datos)} | entrenamiento: {len(x_ent)} | prueba: {len(x_pru)}\n"
+    + (f"Origen de los datos: {nota}\n" if nota else "")
+    + f"Filas: {len(datos)} | entrenamiento: {len(x_ent)} | prueba: {len(x_pru)}\n"
+    f"Hojas en prueba: {sorted(x_pru['cantidad_hojas'].tolist())}\n"
     f"Ecuación: peso_g = {modelo.coef_[0]:.4f} * cantidad_hojas + {modelo.intercept_:.4f}\n"
-    f"MSE (prueba): {mse:.4f}\n"
-    f"RMSE (prueba): {rmse:.4f} g\n"
-    f"R² (prueba): {r2:.4f}\n"
+    f"MSE (prueba): {mse:.6f}\n"
+    f"RMSE (prueba): {rmse:.6f} g\n"
+    f"R² (prueba): {r2:.6f}\n"
 )
 print("\n" + resumen)
 (RESULTADOS / "regresion_metricas.txt").write_text(resumen, encoding="utf-8")
@@ -68,6 +79,8 @@ eje.set_ylabel("peso_g")
 titulo = f"Regresión lineal (R² prueba = {r2:.3f}, RMSE = {rmse:.2f} g)"
 if es_ejemplo:
     titulo += "\nDATOS DE EJEMPLO"
+elif nota:
+    titulo += f"\n{nota}"
 eje.set_title(titulo)
 eje.legend()
 eje.spines[["top", "right"]].set_visible(False)

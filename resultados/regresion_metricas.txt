@@ -1,0 +1,8 @@
+Archivo: datos/hojas_peso.csv
+Origen de los datos: Peso calculado con ficha técnica (80 g/m²)
+Filas: 12 | entrenamiento: 9 | prueba: 3
+Hojas en prueba: [1, 50, 80]
+Ecuación: peso_g = 4.9900 * cantidad_hojas + 0.0000
+MSE (prueba): 0.000000
+RMSE (prueba): 0.000000 g
+R² (prueba): 1.000000

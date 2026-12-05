@@ -1,0 +1,6 @@
+Procesador usado: CPU
+Detalle del procesador: Intel64 Family 6 Model 154 Stepping 4, GenuineIntel
+Sistema: Windows 10.0.26300 | Python 3.10.11
+Fotos válidas: 60 | omitidas: 0
+Tiempo de lectura, conteo y gráfico: 0.43 s
+Tiempo de ejecución total (incluye detectar CPU/GPU con TensorFlow): 7.14 s

@@ -1,0 +1,4 @@
+,pred_papel,pred_plastico,pred_metal
+real_papel,3,0,2
+real_plastico,0,4,1
+real_metal,2,0,3

@@ -1,0 +1,4 @@
+modelo,api,aumento_datos,parametros,parametros_entrenables,epocas_entrenadas,exactitud_validacion,exactitud_prueba,aciertos_prueba,total_prueba,tiempo_entrenamiento_s
+secuencial,Sequential,no,60387,60387,13,0.3333,0.6667,10,15,4.61
+funcional,Input + Model (funcional),no,51235,51235,13,0.3333,0.7333,11,15,5.67
+mobilenetv2,Input + Model (funcional) + MobileNetV2 congelado,sí,2261827,3843,39,1.0,0.7333,11,15,32.43
