@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clasificador de reciclaje - PIAD-528</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+</head>
+<body>
+  <main class="tarjeta">
+    <h1>Clasificador de reciclaje</h1>
+    <p class="subtitulo">Papel, plástico o metal · TensorFlow.js en el navegador</p>
+
+    <p id="estado" class="estado">Cargando modelo...</p>
+
+    <label class="boton" for="selector">Elegir foto</label>
+    <input type="file" id="selector" accept="image/*" disabled>
+
+    <div class="vista">
+      <img id="vistaPrevia" alt="Vista previa de la foto elegida" hidden>
+      <span id="sinFoto">Aún no hay foto</span>
+    </div>
+
+    <section id="resultado" class="resultado" aria-live="polite">
+      <p id="prediccion" class="prediccion">Resultado: -</p>
+      <ul id="probabilidades"></ul>
+    </section>
+
+    <p class="nota">Entrada: 96x96, RGB, /255 · Etiquetas: papel, plastico, metal</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

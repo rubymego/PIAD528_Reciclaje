@@ -1,0 +1,12 @@
+# Entornos virtuales
+.venv/
+.venv_tfjs/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor / sistema
+.vscode/
+Thumbs.db
+desktop.ini
